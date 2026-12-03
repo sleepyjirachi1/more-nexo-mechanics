@@ -1,4 +1,4 @@
-package org.autumn.morenexomechanics.mechanics.factories;
+package org.autumn.morenexomechanics.factories;
 
 import org.autumn.morenexomechanics.mechanics.SwappableEnchants;
 import com.nexomc.nexo.mechanics.Mechanic;
@@ -11,7 +11,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class SwappableEnchantsFactory extends MechanicFactory {
 
-    public SwappableEnchantsFactory() { super("swappable_enchants"); }
+    public SwappableEnchantsFactory() {
+        super("swappable_enchants");
+    }
 
     @Override @Nullable
     public SwappableEnchants getMechanic(String itemID) {

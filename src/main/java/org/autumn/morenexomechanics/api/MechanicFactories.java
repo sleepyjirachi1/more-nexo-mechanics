@@ -1,8 +1,8 @@
 package org.autumn.morenexomechanics.api;
 
-import org.autumn.morenexomechanics.mechanics.factories.PotionAurasFactory;
-import org.autumn.morenexomechanics.mechanics.factories.StatTrackFactory;
-import org.autumn.morenexomechanics.mechanics.factories.SwappableEnchantsFactory;
+import org.autumn.morenexomechanics.factories.PotionAurasFactory;
+import org.autumn.morenexomechanics.factories.StatTrackFactory;
+import org.autumn.morenexomechanics.factories.SwappableEnchantsFactory;
 
 import lombok.Getter;
 
@@ -14,14 +14,19 @@ public final class MechanicFactories {
     @Getter private static PotionAurasFactory potionAuras;
     @Getter private static StatTrackFactory statTrack;
 
-    /**
-     *  WARNING: Bootstrapping the API should never be done externally.
-     */
+    private static boolean bootstrapped = false;
+
     @ApiStatus.Internal
-    public static void bootstrap(SwappableEnchantsFactory swappable, PotionAurasFactory potion, StatTrackFactory stat) {
+    public static void bootstrap(SwappableEnchantsFactory swappable,
+                                 PotionAurasFactory potion,
+                                 StatTrackFactory stat) {
+        if (bootstrapped)
+            throw new IllegalStateException("MechanicFactories API has already been bootstrapped");
+
         swappableEnchants = swappable;
         potionAuras = potion;
         statTrack = stat;
+        bootstrapped = true;
     }
 
 }

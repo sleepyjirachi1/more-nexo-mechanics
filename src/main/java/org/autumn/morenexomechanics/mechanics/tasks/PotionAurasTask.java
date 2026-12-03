@@ -1,10 +1,13 @@
-package org.autumn.morenexomechanics.mechanics.runnables;
+package org.autumn.morenexomechanics.mechanics.tasks;
 
-import org.autumn.morenexomechanics.mechanics.factories.PotionAurasFactory;
+import org.autumn.morenexomechanics.factories.PotionAurasFactory;
 import org.autumn.morenexomechanics.mechanics.PotionAuras;
+import org.autumn.morenexomechanics.utils.TimeUtil;
 
 import com.nexomc.nexo.api.NexoItems;
-import com.nexomc.nexo.utils.logs.Logs;
+
+import io.papermc.paper.registry.RegistryAccess;
+import io.papermc.paper.registry.RegistryKey;
 
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
@@ -29,8 +32,8 @@ public class PotionAurasTask implements Runnable {
     }
 
     public void start() {
-        // Schedule to run every 3.5 seconds
-        Bukkit.getScheduler().runTaskTimer(plugin, this, 0L, 70L);
+        Bukkit.getScheduler()
+                .runTaskTimer(plugin, this, 0L, TimeUtil.secondsToTicks(4L));
     }
 
     @Override
@@ -39,29 +42,23 @@ public class PotionAurasTask implements Runnable {
             Map<String, ItemStack> equippedSlots = getLabeledInventorySlots(player);
 
             for (Map.Entry<String, ItemStack> entry : equippedSlots.entrySet()) {
-                String slotName = entry.getKey();
                 ItemStack item = entry.getValue();
-
                 if (item == null || item.getType().isAir()) continue;
 
                 String id = NexoItems.idFromItem(item);
                 if (id == null) continue;
 
                 PotionAuras mechanic = factory.getMechanic(id);
-                if (mechanic == null) {
-                    continue;
-                }
+                if (mechanic == null) continue;
 
-                if (!mechanic.inventorySlots.contains(slotName)) {
-                    continue;
-                }
+                String slotName = entry.getKey();
+                if (!mechanic.inventorySlots.contains(slotName)) continue;
 
                 applyPotionEffects(player, mechanic.potionEffects);
             }
         }
     }
 
-    // Maps logical slot names to actual equipped ItemStacks
     private Map<String, ItemStack> getLabeledInventorySlots(Player player) {
         Map<String, ItemStack> slots = new HashMap<>();
         slots.put("mainhand", player.getInventory().getItemInMainHand());
@@ -74,21 +71,19 @@ public class PotionAurasTask implements Runnable {
     }
 
     private void applyPotionEffects(Player player, Map<String, Integer> potionEffects) {
+        var potionEffectRegistry = RegistryAccess.registryAccess().getRegistry(RegistryKey.MOB_EFFECT);
+
         for (Map.Entry<String, Integer> entry : potionEffects.entrySet()) {
             String name = entry.getKey().toLowerCase(Locale.ROOT);
-            int amplifier = entry.getValue() - 1;
+            int amplifier = Math.max(0, entry.getValue() - 1);
 
             NamespacedKey key = NamespacedKey.minecraft(name);
-
-            PotionEffectType type = Bukkit.getRegistry(PotionEffectType.class).get(key);
-            if (type == null) {
-                Logs.logWarn("Unknown potion effect type: " + name);
-                continue;
-            }
+            PotionEffectType type = potionEffectRegistry.get(key);
+            if (type == null) continue;
 
             PotionEffect effect = new PotionEffect(
                     type,
-                    360, // 18 seconds
+                    TimeUtil.secondsToTicks(18),
                     amplifier,
                     true,
                     false,
