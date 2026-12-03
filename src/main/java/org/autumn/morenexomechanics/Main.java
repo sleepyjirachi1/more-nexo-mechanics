@@ -1,24 +1,17 @@
 package org.autumn.morenexomechanics;
 
-/* Factories */
 import org.autumn.morenexomechanics.api.MechanicFactories;
-import org.autumn.morenexomechanics.mechanics.factories.SwappableEnchantsFactory;
-import org.autumn.morenexomechanics.mechanics.factories.PotionAurasFactory;
-import org.autumn.morenexomechanics.mechanics.factories.StatTrackFactory;
+import org.autumn.morenexomechanics.factories.SwappableEnchantsFactory;
+import org.autumn.morenexomechanics.factories.PotionAurasFactory;
+import org.autumn.morenexomechanics.factories.StatTrackFactory;
+import org.autumn.morenexomechanics.mechanics.events.SwappableEnchantsListener;
+import org.autumn.morenexomechanics.mechanics.events.StatTrackListener;
+import org.autumn.morenexomechanics.mechanics.tasks.PotionAurasTask;
 
-/* Listeners */
-import org.autumn.morenexomechanics.mechanics.listeners.SwappableEnchantsListener;
-import org.autumn.morenexomechanics.mechanics.listeners.StatTrackListener;
-
-/* Runnables */
-import org.autumn.morenexomechanics.mechanics.runnables.PotionAurasTask;
-
-/* Nexo */
 import com.nexomc.nexo.api.events.NexoMechanicsRegisteredEvent;
 import com.nexomc.nexo.mechanics.MechanicsManager;
 import com.nexomc.nexo.utils.logs.Logs;
 
-/* Bukkit */
 import org.bukkit.event.Listener;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandExecutor;
@@ -34,24 +27,20 @@ public final class Main extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        /* Init mechanic factories */
         swappableEnchantsFactory = new SwappableEnchantsFactory();
         potionAurasFactory = new PotionAurasFactory();
         statTrackFactory = new StatTrackFactory();
 
-        /* Init for the API */
         MechanicFactories.bootstrap(
                 swappableEnchantsFactory,
                 potionAurasFactory,
                 statTrackFactory
         );
 
-        /* Registering */
         registerListeners();
         registerCommands();
         hookIntoNexoMechanics();
 
-        /* Create runnable instances */
         new PotionAurasTask(this, potionAurasFactory).start();
     }
 
@@ -74,9 +63,7 @@ public final class Main extends JavaPlugin {
                 MechanicsManager.INSTANCE.registerMechanicFactory(potionAurasFactory, true);
                 MechanicsManager.INSTANCE.registerMechanicFactory(statTrackFactory, true);
 
-                Logs.logInfo("Registered Swappable Enchants");
-                Logs.logInfo("Registered Potion Auras");
-                Logs.logInfo("Registered Stat Track");
+                Logs.logInfo("Registered extra mechanics from MoreNexoMechanics!");
             }
         });
     }

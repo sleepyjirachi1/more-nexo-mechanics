@@ -1,4 +1,4 @@
-package org.autumn.morenexomechanics.Util;
+package org.autumn.morenexomechanics.utils;
 
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;

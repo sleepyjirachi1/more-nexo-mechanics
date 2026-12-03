@@ -1,9 +1,10 @@
-package org.autumn.morenexomechanics.mechanics.factories;
+package org.autumn.morenexomechanics.factories;
 
 import org.autumn.morenexomechanics.mechanics.PotionAuras;
 
 import com.nexomc.nexo.mechanics.Mechanic;
 import com.nexomc.nexo.mechanics.MechanicFactory;
+
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
 
@@ -12,7 +13,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class PotionAurasFactory extends MechanicFactory {
 
-    public PotionAurasFactory() { super("potion_auras"); }
+    public PotionAurasFactory() {
+        super("potion_auras");
+    }
 
     @Override @Nullable
     public PotionAuras getMechanic(String itemID) {
@@ -20,7 +23,9 @@ public class PotionAurasFactory extends MechanicFactory {
     }
 
     @Override @Nullable
-    public PotionAuras getMechanic(ItemStack itemStack) { return (PotionAuras) super.getMechanic(itemStack); }
+    public PotionAuras getMechanic(ItemStack itemStack) {
+        return (PotionAuras) super.getMechanic(itemStack);
+    }
 
     @Override
     public @Nullable Mechanic parse(@NotNull ConfigurationSection configSect) {

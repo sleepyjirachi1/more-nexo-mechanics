@@ -1,15 +1,15 @@
-package org.autumn.morenexomechanics.mechanics.listeners;
+package org.autumn.morenexomechanics.mechanics.events;
 
-import org.autumn.morenexomechanics.mechanics.factories.SwappableEnchantsFactory;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.autumn.morenexomechanics.factories.SwappableEnchantsFactory;
 import org.autumn.morenexomechanics.mechanics.SwappableEnchants;
-import org.autumn.morenexomechanics.Util.EnchantUtil.Lookup;
-import org.autumn.morenexomechanics.Util.EnchantUtil.KeyIter;
-import org.autumn.morenexomechanics.Util.EnchantUtil.Policy;
-import org.autumn.morenexomechanics.Util.EnchantUtil.Roman;
-import org.autumn.morenexomechanics.Util.MsgUtil;
+import org.autumn.morenexomechanics.utils.EnchantUtil.Lookup;
+import org.autumn.morenexomechanics.utils.EnchantUtil.KeyIter;
+import org.autumn.morenexomechanics.utils.EnchantUtil.Policy;
+import org.autumn.morenexomechanics.utils.EnchantUtil.Roman;
+import org.autumn.morenexomechanics.utils.KyoriTextUtil;
 
 import com.nexomc.nexo.api.NexoItems;
-import com.nexomc.nexo.utils.logs.Logs;
 
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -113,17 +113,20 @@ public class SwappableEnchantsListener implements Listener {
                 clone.addUnsafeEnchantment(nextEnchant, level);
                 break;
             default:
-                Logs.logError(MsgUtil.MessageColor.WARN + ": Illegal request 'swap' to " + KeyIter.formatKey(nextKey) + " at level " + Roman.toRoman(level) + " was rejected");
+                // TODO: this is a problem, please fix policy handler
                 return;
         }
 
         if (mechanic.loreLineIdx != -1) updateLore(clone, nextKey, level, mechanic.loreLineIdx);
 
         player.getInventory().setItemInMainHand(clone);
-        MsgUtil.msg(player, ChatColor.GREEN + "Swapped to " + KeyIter.formatKey(nextKey));
+        player.sendMessage(KyoriTextUtil.text(
+                "Swapped to " + KeyIter.formatKey(nextKey), NamedTextColor.GREEN
+        ));
     }
 
     private void updateLore(ItemStack item, String key, int level, int lineIdx) {
+        // TODO: problematic handler, prefer <swappable_enchant>? don't take loreLineIdx?
         ItemMeta meta = item.getItemMeta();
         if (meta == null || !meta.hasLore()) return;
 

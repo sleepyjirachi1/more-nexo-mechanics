@@ -1,9 +1,10 @@
-package org.autumn.morenexomechanics.mechanics.factories;
+package org.autumn.morenexomechanics.factories;
 
-import org.autumn.morenexomechanics.api.StatTrack;
+import org.autumn.morenexomechanics.mechanics.StatTrack;
 
 import com.nexomc.nexo.mechanics.Mechanic;
 import com.nexomc.nexo.mechanics.MechanicFactory;
+
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
 

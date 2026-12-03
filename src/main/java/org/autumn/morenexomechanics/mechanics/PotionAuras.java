@@ -18,15 +18,11 @@ public class PotionAuras extends Mechanic {
     public final Map<String, Integer> potionEffects;
 
     public PotionAuras(@Nullable MechanicFactory factory, @NotNull ConfigurationSection section) {
-        /* Use parent constructor */
         super(factory, section);
 
-        // Read "slots" section
         inventorySlots = section.getStringList("slots");
 
-        // Read "effects" section
         potionEffects = new HashMap<>();
-
         ConfigurationSection potionEffectsSection = section.getConfigurationSection("effects");
         if (potionEffectsSection != null) {
             for (String effectType : potionEffectsSection.getKeys(false)) {

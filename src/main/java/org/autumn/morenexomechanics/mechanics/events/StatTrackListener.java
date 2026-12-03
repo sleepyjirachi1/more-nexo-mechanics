@@ -1,8 +1,8 @@
-package org.autumn.morenexomechanics.mechanics.listeners;
+package org.autumn.morenexomechanics.mechanics.events;
 
-import org.autumn.morenexomechanics.api.StatTrack;
-import org.autumn.morenexomechanics.mechanics.factories.StatTrackFactory;
-import org.autumn.morenexomechanics.api.util.StatTrackUtil;
+import org.autumn.morenexomechanics.mechanics.StatTrack;
+import org.autumn.morenexomechanics.factories.StatTrackFactory;
+import org.autumn.morenexomechanics.utils.StatTrackUtil;
 
 import com.nexomc.nexo.api.NexoItems;
 
@@ -93,4 +93,5 @@ public class StatTrackListener implements Listener {
         StatTrackUtil.setLore(meta, mechanic, statName, value);
         item.setItemMeta(meta);
     }
+
 }

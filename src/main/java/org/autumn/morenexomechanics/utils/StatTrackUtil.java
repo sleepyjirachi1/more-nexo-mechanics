@@ -1,6 +1,6 @@
-package org.autumn.morenexomechanics.api.util;
+package org.autumn.morenexomechanics.utils;
 
-import org.autumn.morenexomechanics.api.StatTrack;
+import org.autumn.morenexomechanics.mechanics.StatTrack;
 
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
@@ -9,14 +9,12 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
-
-import lombok.experimental.UtilityClass;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import net.kyori.adventure.text.format.TextDecoration;
 
 import java.util.List;
 
-@UtilityClass
 public final class StatTrackUtil {
 
     private static final String NAMESPACE = "morenexo";
@@ -53,10 +51,10 @@ public final class StatTrackUtil {
     }
 
     public static long increment(ItemStack item, String statName) {
-        long current = get(item, statName);
-        long next = current + 1;
-        set(item, statName, next);
-        return next;
+        long incremented = get(item, statName) + 1L;
+
+        set(item, statName, incremented);
+        return incremented;
     }
 
     public static void setLore(ItemMeta meta, StatTrack mechanic, String statName, long value) {
@@ -69,10 +67,11 @@ public final class StatTrackUtil {
         int line = info.line();
         if (line < 0 || line >= lore.size()) return;
 
-        // Replace %value% in configured template and parse minimessage
-        String formatted = info.format().replace("%value%", String.valueOf(value));
-        Component newLine = MiniMessage.miniMessage().
-                deserialize(formatted)
+        Component newLine = MiniMessage.miniMessage()
+                .deserialize(
+                        info.format(),
+                        Placeholder.unparsed("value", String.valueOf(value))
+                )
                 .decoration(TextDecoration.ITALIC, false);
 
         lore.set(line, newLine);
